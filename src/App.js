@@ -1,25 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { memo } from "react";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+import { Routes, Route } from "react-router-dom";
+
+import { Reset } from "styled-reset";
+import MyGlobalStyles from "./components/MyGlobalStyles";
+
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Main from "./pages/Main";
+
+const App = memo(() => {
+    return (
+        <>
+            <Reset />
+            <MyGlobalStyles />
+
+            <Header />
+            <Routes>
+                <Route path="/" exact={true} element={<Main />} />
+            </Routes>
+            <Footer />
+        </>
+    );
+});
 
 export default App;
